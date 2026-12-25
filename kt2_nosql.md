@@ -10,7 +10,7 @@ count=8
 
 ### Шаг 2. Выборки
 --- purchases ---
-[
+~~~ [
 {
 _id: ObjectId('6b2e9e542ababaa0e140d413'),
 event_time: '2026-02-02T10:01:40',
@@ -30,8 +30,9 @@ category: 'books',
 price: 590
 }
 ]
+~~~
 --- u001 history ---
-[
+~~~ [
 {
 _id: ObjectId('6b2e9e542ababaa0e140d40f'),
 event_time: '2026-02-02T10:00:01',
@@ -59,9 +60,9 @@ product_id: 'p100',
 category: 'electronics',
 price: 14990
 }
-]
+] ~~~
 --- electronics views ---
-[
+~~~ [
 {
 _id: ObjectId('6b2e9e542ababaa0e140d40f'),
 event_time: '2026-02-02T10:00:01',
@@ -81,9 +82,9 @@ category: 'electronics',
 price: 14990
 }
 ]
-
+~~~
 ### Шаг 3. Агрегации и SQL-эквиваленты
-
+~~~
 db.events.aggregate([
   { $group: { _id: "$event_type", cnt: { $sum: 1 } } }
 ])
@@ -112,9 +113,9 @@ db.events.aggregate([
     revenue: 590
   }
 ]
-
+~~~
 ### ШАГ 4
-[
+~~~ [
   {
     _id: ObjectId('6b2e9eb991f88533fe765e04'),
     event_time: '2026-02-02T10:05:00',
@@ -136,9 +137,10 @@ db.events.aggregate([
     cnt: 8
   }
 ]
+~~~
 ### ШАГ 5 ДО ИНДЕКСА 
 nReturned=3 totalDocsExamined=9
-{
+~~~ {
   stage: 'COLLSCAN',
   filter: {
     user_id: {
@@ -146,11 +148,11 @@ nReturned=3 totalDocsExamined=9
     }
   },
   direction: 'forward'
-}
+} ~~~
 
 ### ШАГ 5 ПОСЛЕ ИНДЕКСА
 nReturned=3 totalDocsExamined=3
-{
+~~~ {
   stage: 'FETCH',
   inputStage: {
     stage: 'IXSCAN',
@@ -174,7 +176,7 @@ nReturned=3 totalDocsExamined=3
     }
   }
 }
-
+~~~
 ### ШАГ 6
 
 C:\Users\Logika\Downloads\meaw\big_data_kt2>python load_and_query.py
