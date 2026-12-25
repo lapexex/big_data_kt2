@@ -84,9 +84,6 @@ price: 14990
 
 ### Шаг 3. Агрегации и SQL-эквиваленты
 
-Число событий по типам:
-
-```javascript
 db.events.aggregate([
   { $group: { _id: "$event_type", cnt: { $sum: 1 } } }
 ])
