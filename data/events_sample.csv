@@ -1,0 +1,9 @@
+event_time,user_id,event_type,product_id,category,price
+2026-02-02T10:00:01,u001,view,p100,electronics,14990
+2026-02-02T10:00:07,u002,view,p205,books,590
+2026-02-02T10:00:15,u001,cart,p100,electronics,14990
+2026-02-02T10:01:02,u003,view,p310,clothes,2490
+2026-02-02T10:01:40,u001,purchase,p100,electronics,14990
+2026-02-02T10:02:11,u002,cart,p205,books,590
+2026-02-02T10:02:55,u004,view,p100,electronics,14990
+2026-02-02T10:03:20,u002,purchase,p205,books,590

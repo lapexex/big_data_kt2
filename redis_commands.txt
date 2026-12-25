@@ -1,0 +1,11 @@
+INCR views:p100
+INCR views:p100
+INCR views:p205
+GET views:p100
+SADD online:2026-02-02 u001
+SADD online:2026-02-02 u002
+SADD online:2026-02-02 u001
+SCARD online:2026-02-02
+SET cart:u001 {"p100":1}
+EXPIRE cart:u001 3600
+TTL cart:u001
